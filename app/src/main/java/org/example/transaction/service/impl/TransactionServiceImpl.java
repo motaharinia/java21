@@ -23,6 +23,11 @@ public class TransactionServiceImpl implements TransactionService {
         this.accountRepository = accountRepository;
     }
 
+    @Override
+    public BigDecimal getAccountBalance(Long accountId) {
+        return accountRepository.getBalance(accountId);
+    }
+
     /**
      * Processes a withdrawal transaction with optimistic locking.
      * In Java 21, this can be handled by lightweight Virtual Threads for better throughput.

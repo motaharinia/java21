@@ -9,6 +9,8 @@ import jakarta.inject.Inject;
 import org.example.transaction.service.impl.TransactionServiceImpl;
 import org.example.transaction.domain.WithdrawRequest;
 
+import java.math.BigDecimal;
+
 /**
  * REST Controller for transaction operations using Micronaut.
  * In Java 21, each request is handled by a lightweight Virtual Thread,
@@ -27,6 +29,15 @@ public class TransactionController {
     @Get("/health")
     public HttpResponse<String> healthCheck() {
         return HttpResponse.ok("Transaction Service is up and running");
+    }
+
+    @Get("/{accountId}/balance")
+    public HttpResponse<BigDecimal> getBalance(Long accountId) {
+        BigDecimal balance = transactionService.getAccountBalance(accountId);
+        if (balance == null) {
+            return HttpResponse.notFound();
+        }
+        return HttpResponse.ok(balance);
     }
 
     @Post("/withdraw")

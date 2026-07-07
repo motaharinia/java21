@@ -7,6 +7,9 @@ import org.example.account.domain.AccountRecord;
 import org.example.account.domain.AccountRepository;
 import org.jooq.DSLContext;
 
+import static org.example.db.generated.tables.Accounts.ACCOUNTS;
+
+
 /**
  * Repository for Account data access using JOOQ and Micronaut.
  * Note: In a real application, use JOOQ's code generator to generate table classes from your database schema.
@@ -20,19 +23,23 @@ public class JooqAccountRepository implements AccountRepository {
         this.dsl = dsl;
     }
 
+    @Override
+    public BigDecimal getBalance(long accountId) {
+        return dsl.select(ACCOUNTS.BALANCE)
+                .from(ACCOUNTS)
+                .where(ACCOUNTS.ID.eq(accountId))
+                .fetchOneInto(BigDecimal.class);
+    }
+
     /**
      * Retrieves an account by ID.
      * This is a placeholder implementation - would use generated JOOQ table classes in production.
      */
     @Override
     public AccountRecord getAccount(long accountId) {
-        // In a real application, you would use:
-        // return dsl.selectFrom(ACCOUNT)
-        //         .where(ACCOUNT.ID.eq(accountId))
-        //         .fetchOneInto(AccountRecord.class);
-        
-        // For now, returning a mock record
-        return new AccountRecord(accountId, BigDecimal.valueOf(1000), 1L);
+         return dsl.selectFrom(ACCOUNTS)
+                 .where(ACCOUNTS.ID.eq(accountId))
+                 .fetchOneInto(AccountRecord.class);
     }
 
     /**
@@ -41,16 +48,15 @@ public class JooqAccountRepository implements AccountRepository {
     @Override
     public int updateBalance(long accountId, BigDecimal amount, long version) {
         // In a real application, you would use:
-        // return dsl.update(ACCOUNT)
-        //         .set(ACCOUNT.BALANCE, ACCOUNT.BALANCE.minus(amount))
-        //         .set(ACCOUNT.VERSION, ACCOUNT.VERSION.plus(1))
-        //         .where(ACCOUNT.ID.eq(accountId))
-        //         .and(ACCOUNT.VERSION.eq(version))
-        //         .and(ACCOUNT.BALANCE.greaterOrEqual(amount))
-        //         .execute();
-        
-        // For now, returning 1 to indicate success
-        return 1;
+         return dsl.update(ACCOUNTS)
+                 .set(ACCOUNTS.BALANCE, ACCOUNTS.BALANCE.minus(amount))
+                 .set(ACCOUNTS.VERSION, ACCOUNTS.VERSION.plus(1))
+                 .where(ACCOUNTS.ID.eq(accountId))
+                 .and(ACCOUNTS.VERSION.eq(version))
+                 .and(ACCOUNTS.BALANCE.greaterOrEqual(amount))
+                 .execute();
     }
+
+
 }
 

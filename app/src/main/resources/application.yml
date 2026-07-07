@@ -3,7 +3,14 @@ micronaut:
     name: transaction-service
   server:
     port: 8080
-    thread-selection: VIRTUAL
+#    thread-selection: VIRTUAL
   netty:
-    event-loop-group: VIRTUAL
+    event-loop-group:
+      type: VIRTUAL
 
+datasources:
+  default:
+    url: jdbc:mysql://localhost:3306/bank
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: app
+    password: app

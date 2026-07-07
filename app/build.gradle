@@ -17,6 +17,8 @@ dependencies {
     // JOOQ for type-safe SQL building
     jooqGenerator libs.mysql.connector.java
     implementation libs.jooq
+    implementation libs.micronaut.jooq
+    implementation libs.micronaut.jdbc.hikari
     runtimeOnly libs.mysql.connector.java
 
 
@@ -37,6 +39,7 @@ dependencies {
     implementation libs.log4j.api
     implementation libs.log4j.core
     implementation libs.log4j.slf4j2.impl
+    implementation libs.jackson.yaml
 
     // Use JUnit Jupiter for testing.
     testRuntimeOnly libs.junit.platform.launcher
@@ -60,32 +63,40 @@ tasks.named('test') {
     useJUnitPlatform()
 }
 
-
-jooq {
-    version.set(libs.versions.jooq.get())
-    configurations {
-        main {
-            generationTool {
-                jdbc {
-                    driver = 'com.mysql.cj.jdbc.Driver'
-                    url = 'jdbc:mysql://localhost:3306/bank'
-                    user = 'app'
-                    password = 'app'
-                }
-                generator {
-                    name = 'org.jooq.codegen.JavaGenerator'
-                    database {
-                        name = 'org.jooq.meta.mysql.MySQLDatabase'
-                        inputSchema = 'bank'
-                        includes = '.*'
-                        excludes = ''
-                    }
-                    target {
-                        packageName = 'org.db'
-                        directory = 'src/main/java/org/db'
-                    }
-                }
-            }
+sourceSets {
+    main {
+        java {
+            // این مسیر باید دقیقاً با مسیری که کدها در آن تولید می‌شوند یکی باشد
+            srcDir 'src/generated/java'
         }
     }
 }
+
+//jooq {
+//    version.set(libs.versions.jooq.get())
+//    configurations {
+//        main {
+//            generationTool {
+//                jdbc {
+//                    driver = 'com.mysql.cj.jdbc.Driver'
+//                    url = 'jdbc:mysql://localhost:3306/bank'
+//                    user = 'app'
+//                    password = 'app'
+//                }
+//                generator {
+//                    name = 'org.jooq.codegen.JavaGenerator'
+//                    database {
+//                        name = 'org.jooq.meta.mysql.MySQLDatabase'
+//                        inputSchema = 'bank'
+//                        includes = '.*'
+//                        excludes = ''
+//                    }
+//                    target {
+//                        packageName = 'org.example.db.generated'
+//                        directory = 'src/generated/java'
+//                    }
+//                }
+//            }
+//        }
+//    }
+//}
