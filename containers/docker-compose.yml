@@ -1,0 +1,18 @@
+services:
+  java21-db:
+    image: mysql:8.0
+    container_name: java21-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: bank
+      MYSQL_USER: app
+      MYSQL_PASSWORD: app
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+      - java21-db-data:/var/lib/mysql
+
+volumes:
+  java21-db-data:
